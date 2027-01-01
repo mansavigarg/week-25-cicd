@@ -16,8 +16,7 @@ jobs:
           chmod 600 ~/ssh_key
           ssh -o StrictHostKeyChecking=no -i ~/ssh_key ubuntu@54.66.142.133 << 'EOF'
             set -e
-            export PNPM_HOME="$HOME/.local/share/pnpm"
-            export PATH="$PNPM_HOME:$HOME/.nvm/versions/node/v22.0.0/bin:/usr/local/bin:$PATH"
+            export PATH="/home/ubuntu/.nvm/versions/node/v26.15.1/bin:$PATH"
             cd week-25-cicd/
             git pull
             pnpm install
