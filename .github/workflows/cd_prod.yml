@@ -1,0 +1,29 @@
+name: Deploy to Dev
+on:
+  push:
+    branches:
+      - "prod"
+
+jobs:
+  redeploy_everything:
+    runs-on: ubuntu-latest
+    name: Deploying to staging
+
+    steps:
+      - name: SSH into server and deploy
+        run: |
+          echo "${{ secrets.PRIVATE_SSH_KEY }}" > ~/ssh_key
+          chmod 600 ~/ssh_key
+          ssh -o StrictHostKeyChecking=no -i ~/ssh_key ubuntu@16.176.82.92 << 'EOF'
+            set -e
+            export PATH="/home/ubuntu/.nvm/versions/node/v26.15.1/bin:$PATH"
+            cd week-25-cicd/
+            git pull origin prod
+            pnpm install
+            pnpm run build
+            pm2 restart http-server web-server ws-server
+          EOF
+          rm -f ~/ssh_key
+
+
+
