@@ -15,7 +15,7 @@ const app = express();
 app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.send("Hello from http-server!");
+  res.send("Hello from http-server! Hey How are you doing?");
 });
 
 app.post("/signup", async (req, res) => {
