@@ -1,0 +1,28 @@
+name: Deploy to Dev
+on:
+  push:
+    branches:
+      - "main"
+
+jobs:
+  redeploy_everything:
+    runs-on: ubuntu-latest
+    name: Deploying to staging
+
+    steps:
+      - name: SSH into server and deploy
+        run: |
+          echo "${{ secrets.PRIVATE_SSH_KEY }}" > ~/ssh_key
+          chmod 600 ~/ssh_key
+          ssh -o StrictHostKeyChecking=no -i ~/ssh_key ubuntu@54.66.142.133 << 'EOF'
+            set -e
+            cd week-25-cicd/
+            git pull
+            pnpm install
+            pnpm run build
+            pm2 restart http-server web-server ws-server
+          EOF
+          rm -f ~/ssh_key
+
+
+
